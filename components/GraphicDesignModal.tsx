@@ -34,32 +34,32 @@ export function GraphicDesignModal({ project, onClose }: GraphicDesignModalProps
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
       onClick={() => {
         cyberAudio.playClick();
         onClose();
       }}
     >
       <div 
-        className="relative w-full max-w-3xl max-h-[90vh] bg-[#0d0e13] border-2 border-[#fcee0a] overflow-y-auto clip-cyber-card shadow-[0_0_50px_rgba(252,238,10,0.25)] flex flex-col"
+        className="relative w-full max-w-3xl max-h-[92dvh] bg-[#0d0e13] border-2 border-[#fcee0a] overflow-y-auto clip-cyber-card shadow-[0_0_50px_rgba(252,238,10,0.25)] flex flex-col touch-manipulation"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top HUD Bar */}
-        <div className="sticky top-0 z-20 flex items-center justify-between px-4 sm:px-6 py-2.5 bg-[#13141c] border-b border-[#222533]">
-          <div className="flex items-center gap-2 text-xs">
-            <span className="w-2 h-2 bg-[#fcee0a] animate-pulse" />
-            <span className="text-[#8a8f9d] font-mono">{'//'}</span>
-            <span className="text-[#fcee0a] font-bold font-mono">{project.title.toUpperCase()}</span>
+        <div className="sticky top-0 z-20 flex items-center justify-between px-3.5 sm:px-6 py-2.5 bg-[#13141c] border-b border-[#222533]">
+          <div className="flex items-center gap-2 text-xs min-w-0">
+            <span className="w-2 h-2 bg-[#fcee0a] animate-pulse flex-shrink-0" />
+            <span className="text-[#8a8f9d] font-mono flex-shrink-0">{'//'}</span>
+            <span className="text-[#fcee0a] font-bold font-mono truncate">{project.title.toUpperCase()}</span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-shrink-0">
             <a
               href={project.image}
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => cyberAudio.playHover()}
               onClick={() => cyberAudio.playClick()}
-              className="p-1.5 text-[#8a8f9d] hover:text-[#fcee0a] border border-[#222533] hover:border-[#fcee0a] transition-all flex items-center gap-1 text-[11px] font-mono"
+              className="p-1.5 text-[#8a8f9d] hover:text-[#fcee0a] border border-[#222533] hover:border-[#fcee0a] transition-all flex items-center gap-1 text-[11px] font-mono min-h-[32px]"
               title="Open full resolution file"
             >
               <Maximize2 size={13} />
@@ -72,7 +72,7 @@ export function GraphicDesignModal({ project, onClose }: GraphicDesignModalProps
                 cyberAudio.playClick();
                 onClose();
               }}
-              className="p-1.5 text-[#8a8f9d] hover:text-[#ff003c] border border-transparent hover:border-[#ff003c] hover:bg-[#ff003c]/10 transition-all cursor-pointer"
+              className="p-1.5 text-[#8a8f9d] hover:text-[#ff003c] border border-transparent hover:border-[#ff003c] hover:bg-[#ff003c]/10 transition-all cursor-pointer min-w-[34px] min-h-[34px] flex items-center justify-center"
               title="Close (Esc)"
             >
               <X size={18} />
@@ -81,14 +81,14 @@ export function GraphicDesignModal({ project, onClose }: GraphicDesignModalProps
         </div>
 
         {/* Modal Body */}
-        <div className="p-4 sm:p-5 space-y-4">
+        <div className="p-3.5 sm:p-5 space-y-4">
           {/* Main Visual Display (Uncropped, Full view) */}
-          <div className="relative w-full bg-[#050608] border border-[#222533] flex items-center justify-center p-2 min-h-[220px] max-h-[55vh] overflow-hidden">
+          <div className="relative w-full bg-[#050608] border border-[#222533] flex items-center justify-center p-2 min-h-[180px] max-h-[48dvh] overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={project.image}
               alt={project.title}
-              className="max-h-[50vh] w-auto max-w-full object-contain rounded-sm shadow-xl"
+              className="max-h-[44dvh] w-auto max-w-full object-contain rounded-sm shadow-xl"
             />
           </div>
 
@@ -174,7 +174,7 @@ export function GraphicDesignModal({ project, onClose }: GraphicDesignModalProps
               cyberAudio.playClick();
               onClose();
             }}
-            className="px-3.5 py-1 bg-[#222533] hover:bg-[#fcee0a] text-white hover:text-black text-xs font-bold uppercase transition-all clip-cyber-button cursor-pointer"
+            className="px-4 py-2 bg-[#222533] hover:bg-[#fcee0a] text-white hover:text-black text-xs font-bold uppercase transition-all clip-cyber-button cursor-pointer min-h-[38px] active:scale-95"
           >
             CLOSE [ESC]
           </button>

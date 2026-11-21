@@ -58,7 +58,7 @@ export function TerminalContact() {
       case 'status':
         newLogs.push(
           'Status: Final Year B.Tech CSE (graduating mid-2027).',
-          'Looking for: Front-End / Web Development internships and roles.'
+          'Looking for: Frontend Engineering and Graphic / Visual Design roles, internships, and freelance projects.'
         );
         break;
       case 'clear':
@@ -103,7 +103,7 @@ export function TerminalContact() {
             GET IN <span className="text-[#ff003c]">TOUCH</span>
           </h2>
           <p className="text-sm sm:text-base text-[#9ca3af] mt-2 max-w-xl">
-            Reach out regarding frontend engineering roles, React.js projects, or creative design collaborations.
+            Reach out regarding frontend engineering roles, graphic design projects, or creative visual collaborations.
           </p>
         </div>
 

@@ -13,18 +13,21 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#fcee0a',
+  themeColor: '#060608',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://web-portfolio-nu-five.vercel.app'),
-  title: 'Sinjini Ghosh | Portfolio',
+  title: 'Sinjini Ghosh | Frontend Developer & Graphic Designer',
   description:
-    'Portfolio of Sinjini Ghosh (Dr-Ghost7). Final year B.Tech CSE student specializing in Frontend Development with React.js, Next.js, JavaScript, and Graphic Design.',
+    'Portfolio of Sinjini Ghosh (Dr-Ghost7). Final year B.Tech CSE student crafting web applications with React 19, Next.js 16, 3D WebGL, alongside graphic design in Canva and digital illustration.',
   openGraph: {
-    title: 'Sinjini Ghosh | Frontend Developer & Visual Designer',
+    title: 'Sinjini Ghosh | Frontend Developer & Graphic Designer',
     description:
-      'Final year B.Tech CSE student building responsive web applications with React.js & Next.js, published Godot game, and digital graphics.',
+      'Final year B.Tech CSE student building responsive web applications with React 19, Next.js 16, 3D WebGL, alongside graphic design in Canva and digital illustration.',
     siteName: 'Sinjini Ghosh Portfolio',
     images: [
       {

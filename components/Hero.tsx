@@ -32,7 +32,7 @@ export function Hero({ onExploreProjects, onExploreDesign }: HeroProps) {
             className="inline-flex items-center gap-2 px-3 py-1 bg-[#13141c]/90 border border-[#222533] text-[#d1d5db] cursor-default transition-colors hover:border-emerald-400"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span>Available for Frontend Roles</span>
+            <span>Open for Frontend &amp; Graphic Design Roles</span>
           </div>
 
           <a
@@ -76,10 +76,10 @@ export function Hero({ onExploreProjects, onExploreDesign }: HeroProps) {
         {/* Short, Clutter-Free Bio */}
         <div className="max-w-2xl p-5 bg-[#13141c]/80 backdrop-blur-sm border-l-4 border-[#fcee0a] border-y border-r border-[#222533] mb-8">
           <p className="text-sm sm:text-base text-[#e1e4ed] leading-relaxed">
-            Final-year <strong>Computer Science &amp; Engineering</strong> student crafting responsive web applications with <strong>React.js &amp; Next.js 15</strong>, grounded in low-level <strong>JavaScript &amp; HTML/CSS</strong> mastery.
+            Final-year <strong>Computer Science &amp; Engineering</strong> student building responsive web applications with <strong>React 19 &amp; Next.js 16</strong>, alongside brand identities, posters, and digital artwork across <strong>Canva &amp; Ibis Paint X</strong>.
           </p>
           <p className="text-xs sm:text-sm text-[#9ca3af] leading-relaxed mt-2">
-            Creator of <strong>Neural Network X-Ray</strong> (3D WebGL), <strong>Completely Normal Notepad</strong>, <strong>TypeLock</strong>, and <strong>Gangling Bro&apos;s Forest</strong> (3D horror on itch.io).
+            Creator of <strong>Neural Network X-Ray</strong> (3D WebGL), <strong>Completely Normal Notepad</strong>, <strong>Gangling Bro&apos;s Forest</strong> (3D horror), and official club visuals for <strong>ZeroDay Alliance</strong> &amp; <strong>Ignatius</strong>.
           </p>
         </div>
 
