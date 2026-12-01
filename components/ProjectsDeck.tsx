@@ -55,46 +55,65 @@ export function ProjectsDeck() {
     }
   };
 
+  const getBackGlow = (color: 'yellow' | 'red' | 'white') => {
+    switch (color) {
+      case 'yellow':
+        return 'bg-[radial-gradient(ellipse_at_center,rgba(252,238,10,0.42)_0%,rgba(252,238,10,0.12)_55%,transparent_80%)]';
+      case 'red':
+        return 'bg-[radial-gradient(ellipse_at_center,rgba(255,0,60,0.45)_0%,rgba(255,0,60,0.14)_55%,transparent_80%)]';
+      default:
+        return 'bg-[radial-gradient(ellipse_at_center,rgba(245,246,250,0.3)_0%,rgba(245,246,250,0.08)_55%,transparent_80%)]';
+    }
+  };
+
   // Dedicated Card Renderer for Technical & Engineering Projects (16:9 Widescreen & Telemetry)
   const renderTechnicalCard = (project: ProjectItem, index: number) => (
     <div
       key={project.id}
       onMouseEnter={() => cyberAudio.playHover()}
-      className={`group flex flex-col bg-[#0f1016] border border-[#222533] ${getBorderAccent(
-        project.accentColor
-      )} transition-all duration-300 relative overflow-hidden clip-cyber-card hover:shadow-[0_0_25px_rgba(0,0,0,0.8)] touch-manipulation active:scale-[0.99]`}
+      className="group relative flex flex-col touch-manipulation"
     >
-      {/* Terminal HUD Header Strip */}
-      <div className="px-3.5 py-1.5 bg-[#0b0c12] border-b border-[#222533] flex items-center justify-between text-[11px] font-mono select-none">
-        <div className="flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#fcee0a] animate-pulse" />
-          <span className="text-[#fcee0a] font-bold">SYS//0{index + 1}</span>
-        </div>
-        <span className="text-[#8a8f9d] truncate text-[10px] uppercase tracking-wider">{project.subtitle}</span>
-      </div>
+      {/* Subtle ambient backlight aura behind the card */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -inset-1.5 rounded-lg blur-xl opacity-20 group-hover:opacity-90 transition-all duration-500 ${getBackGlow(
+          project.accentColor
+        )}`}
+      />
 
-      {/* Card Image Display (16:9 Widescreen for App Previews) */}
-      <div 
-        className="relative aspect-video w-full overflow-hidden bg-[#06080e] cursor-pointer flex items-center justify-center"
-        onClick={() => {
-          cyberAudio.playClick();
-          setSelectedProject(project);
-        }}
+      <div
+        className={`relative z-10 flex-1 flex flex-col bg-[#0f1016] border border-[#222533] ${getBorderAccent(
+          project.accentColor
+        )} transition-all duration-300 overflow-hidden clip-cyber-card group-hover:-translate-y-0.5 active:scale-[0.99]`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={project.image}
-          alt={project.title}
-          className={`w-full h-full ${
-            project.id === 'flag-memory-app'
-              ? 'object-contain p-2 max-h-full'
-              : 'object-cover'
-          } group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100`}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0f1016] via-transparent to-transparent opacity-75 pointer-events-none" />
+        {/* Terminal HUD Header Strip */}
+        <div className="px-3.5 py-1.5 bg-[#0b0c12] border-b border-[#222533] flex items-center justify-between text-[11px] font-mono select-none">
+          <div className="flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#fcee0a] animate-pulse" />
+            <span className="text-[#fcee0a] font-bold">SYS//0{index + 1}</span>
+          </div>
+          <span className="text-[#8a8f9d] truncate text-[10px] uppercase tracking-wider">{project.subtitle}</span>
+        </div>
 
-        {/* Laser Scanner sweep line */}
-        <div className="laser-scanner opacity-0 group-hover:opacity-100 transition-opacity" />
+        {/* Card Image Display (16:9 Widescreen for App Previews) */}
+        <div 
+          className="relative aspect-video w-full overflow-hidden bg-[#06080e] cursor-pointer flex items-center justify-center"
+          onClick={() => {
+            cyberAudio.playClick();
+            setSelectedProject(project);
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            alt={project.title}
+            className={`w-full h-full ${
+              project.id === 'flag-memory-app'
+                ? 'object-contain p-2 max-h-full'
+                : 'object-cover'
+            } group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f1016] via-transparent to-transparent opacity-75 pointer-events-none" />
 
         {/* Top Badges */}
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
@@ -228,6 +247,7 @@ export function ProjectsDeck() {
           </div>
         </div>
       </div>
+      </div>
     </div>
   );
 
@@ -240,22 +260,30 @@ export function ProjectsDeck() {
         cyberAudio.playClick();
         setSelectedProject(project);
       }}
-      className={`group flex flex-col bg-[#0f1016] border border-[#222533] ${getBorderAccent(
-        project.accentColor
-      )} transition-all duration-300 relative overflow-hidden clip-cyber-card hover:shadow-[0_0_25px_rgba(0,0,0,0.8)] cursor-pointer touch-manipulation active:scale-[0.98]`}
+      className="group relative flex flex-col cursor-pointer touch-manipulation"
     >
-      {/* Poster / Artwork Display: Square on mobile for natural uncropped poster view */}
-      <div className="relative aspect-square sm:aspect-[4/5] md:aspect-square w-full overflow-hidden bg-[#06080e] flex items-center justify-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95 group-hover:opacity-100"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0f1016] via-transparent to-transparent opacity-60 pointer-events-none" />
+      {/* Subtle ambient backlight aura behind the card */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute -inset-1.5 rounded-lg blur-xl opacity-20 group-hover:opacity-90 transition-all duration-500 ${getBackGlow(
+          project.accentColor
+        )}`}
+      />
 
-        {/* Laser Scanner sweep line */}
-        <div className="laser-scanner opacity-0 group-hover:opacity-100 transition-opacity" />
+      <div
+        className={`relative z-10 flex-1 flex flex-col bg-[#0f1016] border border-[#222533] ${getBorderAccent(
+          project.accentColor
+        )} transition-all duration-300 overflow-hidden clip-cyber-card group-hover:-translate-y-0.5 active:scale-[0.98]`}
+      >
+        {/* Poster / Artwork Display: Square on mobile for natural uncropped poster view */}
+        <div className="relative aspect-square sm:aspect-[4/5] md:aspect-square w-full overflow-hidden bg-[#06080e] flex items-center justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95 group-hover:opacity-100"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0f1016] via-transparent to-transparent opacity-60 pointer-events-none" />
 
         {/* Top Badges */}
         <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1">
@@ -310,6 +338,7 @@ export function ProjectsDeck() {
             <span>→</span>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
