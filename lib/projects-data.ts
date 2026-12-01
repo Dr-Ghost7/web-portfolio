@@ -19,8 +19,34 @@ export interface ProjectItem {
 }
 
 // 1. TECHNICAL WORKS (WEB APPS & GAME DEV)
-// Aligned order: Notepad, Neural, Astarmaze, flag, Typelock, gangling
 export const TECHNICAL_PROJECTS: ProjectItem[] = [
+  {
+    id: 'celltrace',
+    title: 'CellTrace',
+    category: 'web',
+    subtitle: '2D Cellular RF & Handoff Simulator',
+    description:
+      'Interactive 2D cellular signal, co-channel interference, and handoff simulator built with React 19 and HTML5 Canvas for drive-test modeling.',
+    tags: ['React 19', 'HTML5 Canvas', 'JavaScript', 'Vite', 'RF Simulation'],
+    githubUrl: 'https://github.com/Dr-Ghost7/celltrace',
+    liveUrl: 'https://celltrace.vercel.app/',
+    featured: true,
+    metrics: [
+      { label: 'LAYERS', value: 'RSSI & SINR' },
+      { label: 'ANTENNAS', value: 'OMNI & 3-SECTOR' },
+      { label: 'ENGINE', value: 'HTML5 CANVAS' },
+    ],
+    image: '/screenshots/celltrace.png',
+    accentColor: 'red',
+    details: {
+      role: 'Frontend & Simulation Developer',
+      timeline: 'React 19 & HTML5 Canvas',
+      deliverables: [
+        'Real-time path loss, shadow fading, 3-sector antenna gain, and wall attenuation (concrete, brick, glass)',
+        'Interactive drive-test routing, hysteresis/TTT handoff telemetry, and URL-hash scenario sharing',
+      ],
+    },
+  },
   {
     id: 'completely-normal-notepad',
     title: 'Completely Normal Notepad',
