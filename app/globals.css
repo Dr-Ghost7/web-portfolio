@@ -272,3 +272,96 @@ body {
     16px 50%
   );
 }
+
+/* Custom Cyberpunk Reticle Cursor (Fine Desktop Pointers Only) */
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
+}
+
+.cyber-cursor-root {
+  opacity: 1;
+  transition: opacity 150ms ease;
+}
+
+.cyber-cursor-root[data-visible='false'] {
+  opacity: 0;
+}
+
+.cyber-cursor-core {
+  width: 8px;
+  height: 8px;
+  background-color: var(--cyber-yellow);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  box-shadow: 0 0 10px rgba(252, 238, 10, 0.9);
+  transition: width 150ms ease, height 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  will-change: transform;
+}
+
+.cyber-cursor-root[data-mode='interactive'] .cyber-cursor-core {
+  width: 9px;
+  height: 9px;
+  background-color: var(--cyber-red);
+  box-shadow: 0 0 12px rgba(255, 0, 60, 0.95);
+}
+
+.cyber-cursor-root[data-mode='text'] .cyber-cursor-core {
+  width: 2px;
+  height: 20px;
+  clip-path: none;
+  background-color: var(--cyber-yellow);
+  box-shadow: 0 0 8px rgba(252, 238, 10, 0.85);
+}
+
+.cyber-cursor-reticle {
+  will-change: transform;
+}
+
+.cyber-cursor-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: rgba(252, 238, 10, 0.85);
+  transition: border-color 180ms ease, opacity 180ms ease, filter 180ms ease;
+}
+
+.cyber-cursor-tl {
+  top: 0;
+  left: 0;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.cyber-cursor-tr {
+  top: 0;
+  right: 0;
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+
+.cyber-cursor-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+}
+
+.cyber-cursor-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.cyber-cursor-root[data-mode='interactive'] .cyber-cursor-corner {
+  border-color: var(--cyber-red);
+  filter: drop-shadow(0 0 4px rgba(255, 0, 60, 0.75));
+}
+
+.cyber-cursor-root[data-mode='text'] .cyber-cursor-corner {
+  opacity: 0.3;
+}
+
+.cyber-cursor-root[data-mode='interactive'] .cyber-cursor-pulse {
+  border-color: var(--cyber-red);
+}
