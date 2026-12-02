@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 
 type CursorMode = 'default' | 'interactive' | 'text';
 
@@ -10,16 +10,17 @@ const TEXT_SELECTOR =
   'input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea';
 
 /**
- * Custom cyberpunk crosshair reticle cursor for desktop fine-pointer devices.
+ * Custom textured white cursor for desktop fine-pointer devices.
  * Automatically yields to native touch behavior on Android / touchscreens.
  */
 export function CyberCursor() {
   const [enabled, setEnabled] = useState(false);
+  const patternId = useId().replace(/:/g, '');
 
   const initialPosRef = useRef({ x: -100, y: -100 });
   const rootRef = useRef<HTMLDivElement>(null);
   const coreRef = useRef<HTMLDivElement>(null);
-  const reticleRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
   const pulseRef = useRef<HTMLDivElement>(null);
 
   // Activate only once a real fine-pointer (mouse/pen) moves on a hover-capable device
@@ -53,12 +54,10 @@ export function CyberCursor() {
 
     let targetX = initialPosRef.current.x;
     let targetY = initialPosRef.current.y;
-    let ringX = targetX;
-    let ringY = targetY;
-    let ringScale = 1;
+    let haloX = targetX;
+    let haloY = targetY;
+    let haloScale = 1;
     let targetScale = 1;
-    let ringRotation = 0;
-    let targetRotation = 0;
     let lastTime = performance.now();
     let rafId = 0;
 
@@ -84,14 +83,11 @@ export function CyberCursor() {
       root.dataset.pressed = pressed ? 'true' : 'false';
 
       if (mode === 'interactive') {
-        targetScale = pressed ? 0.85 : 1.38;
-        targetRotation = 45;
+        targetScale = pressed ? 0.92 : 1.45;
       } else if (mode === 'text') {
-        targetScale = 0.72;
-        targetRotation = 0;
+        targetScale = 0.65;
       } else {
-        targetScale = pressed ? 0.78 : 1;
-        targetRotation = 0;
+        targetScale = pressed ? 0.82 : 1;
       }
     };
 
@@ -99,12 +95,12 @@ export function CyberCursor() {
       const pulse = pulseRef.current;
       if (!pulse || reducedMotionMq.matches) return;
       pulse.style.transition = 'none';
-      pulse.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(0.4)`;
-      pulse.style.opacity = '0.9';
+      pulse.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(0.45)`;
+      pulse.style.opacity = '0.7';
       pulse.getBoundingClientRect();
       pulse.style.transition =
-        'transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms ease-out';
-      pulse.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(1.9)`;
+        'transform 340ms cubic-bezier(0.16, 1, 0.3, 1), opacity 340ms ease-out';
+      pulse.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(1.85)`;
       pulse.style.opacity = '0';
     };
 
@@ -113,20 +109,19 @@ export function CyberCursor() {
       lastTime = now;
 
       const followFactor = reducedMotionMq.matches ? 1 : 1 - Math.exp(-22 * dt);
-      const shapeFactor = reducedMotionMq.matches ? 1 : 1 - Math.exp(-18 * dt);
+      const scaleFactor = reducedMotionMq.matches ? 1 : 1 - Math.exp(-18 * dt);
 
-      ringX += (targetX - ringX) * followFactor;
-      ringY += (targetY - ringY) * followFactor;
-      ringScale += (targetScale - ringScale) * shapeFactor;
-      ringRotation += (targetRotation - ringRotation) * shapeFactor;
+      haloX += (targetX - haloX) * followFactor;
+      haloY += (targetY - haloY) * followFactor;
+      haloScale += (targetScale - haloScale) * scaleFactor;
 
       if (coreRef.current) {
         coreRef.current.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
       }
-      if (reticleRef.current) {
-        reticleRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${ringScale.toFixed(
+      if (haloRef.current) {
+        haloRef.current.style.transform = `translate3d(${haloX}px, ${haloY}px, 0) translate(-50%, -50%) scale(${haloScale.toFixed(
           3
-        )}) rotate(${ringRotation.toFixed(2)}deg)`;
+        )})`;
       }
 
       rafId = window.requestAnimationFrame(tick);
@@ -214,21 +209,60 @@ export function CyberCursor() {
       {/* Click Ripple Ring */}
       <div
         ref={pulseRef}
-        className="cyber-cursor-pulse fixed top-0 left-0 w-7 h-7 border border-[#fcee0a] opacity-0 pointer-events-none"
+        className="cyber-cursor-pulse fixed top-0 left-0 w-7 h-7 rounded-full border border-white/75 opacity-0 pointer-events-none"
       />
 
-      {/* Trailing Tactical Corner-Bracket Reticle */}
+      {/* Trailing White Textured Disc */}
       <div
-        ref={reticleRef}
-        className="cyber-cursor-reticle fixed top-0 left-0 w-8 h-8 pointer-events-none"
+        ref={haloRef}
+        className="cyber-cursor-halo fixed top-0 left-0 w-7 h-7 rounded-full pointer-events-none"
       >
-        <span className="cyber-cursor-corner cyber-cursor-tl" />
-        <span className="cyber-cursor-corner cyber-cursor-tr" />
-        <span className="cyber-cursor-corner cyber-cursor-bl" />
-        <span className="cyber-cursor-corner cyber-cursor-br" />
+        <svg viewBox="0 0 36 36" className="w-full h-full overflow-visible">
+          <defs>
+            {/* Fine brushed crosshatch + stipple dot texture in crisp white */}
+            <pattern
+              id={patternId}
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(35)"
+            >
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="6"
+                stroke="#ffffff"
+                strokeWidth="0.9"
+                strokeOpacity="0.28"
+              />
+              <circle cx="3" cy="2" r="0.65" fill="#ffffff" fillOpacity="0.4" />
+              <circle cx="5.2" cy="4.8" r="0.45" fill="#f5f6fa" fillOpacity="0.3" />
+            </pattern>
+          </defs>
+          <circle
+            cx="18"
+            cy="18"
+            r="16"
+            fill={`url(#${patternId})`}
+            stroke="#f5f6fa"
+            strokeWidth="1.25"
+            strokeOpacity="0.82"
+          />
+          <circle
+            cx="18"
+            cy="18"
+            r="13.2"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="0.6"
+            strokeDasharray="2 3"
+            strokeOpacity="0.4"
+          />
+        </svg>
       </div>
 
-      {/* Zero-Lag Inner Core */}
+      {/* Zero-Lag Crisp White Core */}
       <div
         ref={coreRef}
         className="cyber-cursor-core fixed top-0 left-0 pointer-events-none"
