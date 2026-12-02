@@ -110,50 +110,52 @@ body {
   pointer-events: none;
 }
 
-/* Custom Textured Scrollbar */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #4b5066 #07070b;
+/* Custom Textured Scrollbar (WebKit / Blink primary, standard fallback for Firefox) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #6b728e #08090e;
+  }
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background-color: #07070b;
+  background-color: #08090e;
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(245, 246, 250, 0.06) 0px,
-    rgba(245, 246, 250, 0.06) 1px,
+    rgba(245, 246, 250, 0.08) 0px,
+    rgba(245, 246, 250, 0.08) 1px,
     transparent 1px,
-    transparent 14px
+    transparent 12px
   );
-  border-left: 1px solid #1a1c28;
+  border-left: 1px solid #222533;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #2c3044;
+  background-color: #464b63;
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(245, 246, 250, 0.22) 0px,
-    rgba(245, 246, 250, 0.22) 2px,
-    rgba(255, 255, 255, 0.04) 2px,
-    rgba(255, 255, 255, 0.04) 5px
+    rgba(255, 255, 255, 0.36) 0px,
+    rgba(255, 255, 255, 0.36) 2px,
+    rgba(255, 255, 255, 0.06) 2px,
+    rgba(255, 255, 255, 0.06) 5px
   );
-  border: 2px solid #07070b;
+  border: 2px solid #08090e;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #6b728e;
+  background-color: #9ba3c0;
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(255, 255, 255, 0.45) 0px,
-    rgba(255, 255, 255, 0.45) 2px,
-    rgba(255, 255, 255, 0.14) 2px,
-    rgba(255, 255, 255, 0.14) 5px
+    rgba(255, 255, 255, 0.72) 0px,
+    rgba(255, 255, 255, 0.72) 2px,
+    rgba(255, 255, 255, 0.22) 2px,
+    rgba(255, 255, 255, 0.22) 5px
   );
 }
 
@@ -303,58 +305,4 @@ html {
     0% 100%,
     16px 50%
   );
-}
-
-/* Custom Textured White Cursor (Fine Desktop Pointers Only) */
-html.custom-cursor-active,
-html.custom-cursor-active * {
-  cursor: none !important;
-}
-
-.cyber-cursor-root {
-  opacity: 1;
-  transition: opacity 150ms ease;
-}
-
-.cyber-cursor-root[data-visible='false'] {
-  opacity: 0;
-}
-
-.cyber-cursor-core {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
-  background-color: #ffffff;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
-  transition: width 150ms ease, height 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
-  will-change: transform;
-}
-
-.cyber-cursor-root[data-mode='interactive'] .cyber-cursor-core {
-  width: 7px;
-  height: 7px;
-  background-color: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
-}
-
-.cyber-cursor-root[data-mode='text'] .cyber-cursor-core {
-  width: 2px;
-  height: 20px;
-  border-radius: 1px;
-  background-color: #f5f6fa;
-  box-shadow: 0 0 8px rgba(245, 246, 250, 0.7);
-}
-
-.cyber-cursor-halo {
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.14));
-  transition: opacity 180ms ease, filter 180ms ease;
-  will-change: transform;
-}
-
-.cyber-cursor-root[data-mode='interactive'] .cyber-cursor-halo {
-  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.32));
-}
-
-.cyber-cursor-root[data-mode='text'] .cyber-cursor-halo {
-  opacity: 0.25;
 }

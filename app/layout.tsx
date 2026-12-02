@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { CyberCursor } from '@/components/CyberCursor';
 import './globals.css';
 
 const geistSans = Geist({
@@ -72,8 +71,6 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#060608] text-[#f5f6fa] font-mono selection:bg-[#fcee0a] selection:text-black">
         {/* Subtle Scanlines overlay */}
         <div className="fixed inset-0 pointer-events-none z-50 scanline-overlay opacity-30" />
-        {/* Custom Cyberpunk Tactical Reticle Cursor */}
-        <CyberCursor />
         {children}
       </body>
     </html>
