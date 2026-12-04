@@ -99,7 +99,7 @@ export function Hero({ onExploreProjects, onExploreDesign }: HeroProps) {
           </a>
 
           <a
-            href="#projects"
+            href="#creative"
             onMouseEnter={() => cyberAudio.playHover()}
             onClick={() => {
               cyberAudio.playClick();

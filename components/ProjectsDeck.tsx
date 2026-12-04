@@ -344,12 +344,13 @@ export function ProjectsDeck() {
   );
 
   return (
-    <section id="projects" className="py-14 md:py-24 border-b border-[#222533] bg-[#08080a] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        {/* ======================================================== */}
-        {/* PART 1: TECHNICAL & CODE WORKS (WEB APPS & GAMES)         */}
-        {/* ======================================================== */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 pb-4 border-b border-[#222533]">
+    <>
+      {/* ======================================================== */}
+      {/* PART 1: TECHNICAL & CODE WORKS (WEB APPS & GAMES)         */}
+      {/* ======================================================== */}
+      <section id="projects" className="py-14 md:py-24 border-b border-[#222533] bg-[#08080a] relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 pb-4 border-b border-[#222533]">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#fcee0a] uppercase tracking-widest mb-1.5">
               <Code2 size={14} />
@@ -401,22 +402,24 @@ export function ProjectsDeck() {
           </div>
         </div>
 
-        {/* Technical Grid (Responsive 1-col on phone, 2-col on tablet, 3-col on desktop) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-16 sm:mb-20">
-          {filteredTechnical.map((project, idx) => renderTechnicalCard(project, idx))}
+          {/* Technical Grid (Responsive 1-col on phone, 2-col on tablet, 3-col on desktop) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {filteredTechnical.map((project, idx) => renderTechnicalCard(project, idx))}
+          </div>
         </div>
+      </section>
 
-        {/* ======================================================== */}
-        {/* SECTION DIVIDER: CYBER CIRCUIT LINE (NO TEXT)             */}
-        {/* ======================================================== */}
-        <div className="my-10 sm:my-14">
-          <CyberDivider />
-        </div>
+      {/* ======================================================== */}
+      {/* SECTION TRANSITION GAP: PROJECTS -> CREATIVE (OPEN ORBS)  */}
+      {/* ======================================================== */}
+      <CyberDivider />
 
-        {/* ======================================================== */}
-        {/* PART 2: VISUAL DESIGN & DIGITAL ART (CANVA & IBIS PAINT)  */}
-        {/* ======================================================== */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 pb-4 border-b border-[#222533]">
+      {/* ======================================================== */}
+      {/* PART 2: VISUAL DESIGN & DIGITAL ART (CANVA & IBIS PAINT)  */}
+      {/* ======================================================== */}
+      <section id="creative" className="py-14 md:py-24 border-y border-[#222533] bg-[#08080a] relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 pb-4 border-b border-[#222533]">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-[#ff003c] uppercase tracking-widest mb-1.5">
               <Palette size={14} />
@@ -468,17 +471,18 @@ export function ProjectsDeck() {
           </div>
         </div>
 
-        {/* Creative Grid: 2-column on mobile (Android friendly, no Instagram scroll!) -> 3-col on desktop */}
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-          {filteredCreative.map((project) => renderCreativeCard(project))}
+          {/* Creative Grid: 2-column on mobile (Android friendly, no Instagram scroll!) -> 3-col on desktop */}
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+            {filteredCreative.map((project) => renderCreativeCard(project))}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* Details Lightbox Modal */}
       <GraphicDesignModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-    </section>
+    </>
   );
 }
