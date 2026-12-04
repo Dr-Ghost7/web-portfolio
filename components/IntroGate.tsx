@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { ChevronRight, Lock, Unlock } from 'lucide-react';
+import { Lock, Unlock } from 'lucide-react';
 import { cyberAudio } from '@/lib/sounds';
 
 type GateStage = 'locked' | 'unlocking' | 'opening' | 'done';
@@ -13,8 +13,8 @@ const getAutoSkipSnapshot = () =>
 const getAutoSkipServerSnapshot = () => false;
 
 /**
- * Interactive vault-style unlock intro overlay.
- * Supports both tactile drag-to-unlock and effortless single-tap / Enter / Skip.
+ * Interactive split-shutter unlock intro screen.
+ * Supports both tactile drag-to-unlock and effortless single tap / click / Enter.
  */
 export function IntroGate() {
   const shouldAutoSkip = useSyncExternalStore(
@@ -45,31 +45,23 @@ export function IntroGate() {
     };
   }, []);
 
-  const triggerUnlock = useCallback((instant = false) => {
+  const triggerUnlock = useCallback(() => {
     if (stageRef.current !== 'locked') return;
     stageRef.current = 'unlocking';
     setIsDragging(false);
     draggingRef.current = false;
     setProgress(1);
 
-    if (instant) {
-      cyberAudio.playClick();
-      setStage('opening');
-      const tDone = window.setTimeout(() => setStage('done'), 520);
-      timersRef.current.push(tDone);
-      return;
-    }
-
     cyberAudio.playSuccess();
     setStage('unlocking');
 
     const tOpen = window.setTimeout(() => {
       setStage('opening');
-    }, 300);
+    }, 280);
 
     const tDone = window.setTimeout(() => {
       setStage('done');
-    }, 920);
+    }, 900);
 
     timersRef.current.push(tOpen, tDone);
   }, []);
@@ -86,17 +78,14 @@ export function IntroGate() {
     }
   }, [stage, shouldAutoSkip]);
 
-  // Keyboard shortcuts: Enter / Space to unlock, Escape to skip
+  // Keyboard accessibility: Enter, Space, or Escape unlocks
   useEffect(() => {
     if (shouldAutoSkip || stage !== 'locked') return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' || e.key === ' ') {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
         e.preventDefault();
-        triggerUnlock(false);
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        triggerUnlock(true);
+        triggerUnlock();
       }
     };
 
@@ -108,9 +97,10 @@ export function IntroGate() {
     const track = trackRef.current;
     if (!track) return 0;
     const rect = track.getBoundingClientRect();
-    const knobWidth = 52;
-    const usable = Math.max(rect.width - knobWidth - 8, 1);
-    const offset = clientX - rect.left - knobWidth / 2 - 4;
+    const knobWidth = 44;
+    const padding = 6;
+    const usable = Math.max(rect.width - knobWidth - padding * 2, 1);
+    const offset = clientX - rect.left - knobWidth / 2 - padding;
     return Math.max(0, Math.min(1, offset / usable));
   };
 
@@ -133,7 +123,7 @@ export function IntroGate() {
     setProgress(next);
 
     if (next >= 0.88) {
-      triggerUnlock(false);
+      triggerUnlock();
     }
   };
 
@@ -142,9 +132,9 @@ export function IntroGate() {
     draggingRef.current = false;
     setIsDragging(false);
 
-    // Single tap/click (or partial swipe past 45%) unlocks smoothly
+    // Single tap/click (or swipe past 45%) smoothly completes the unlock
     if (!movedRef.current || progress >= 0.45) {
-      triggerUnlock(false);
+      triggerUnlock();
     } else {
       setProgress(0);
     }
@@ -166,127 +156,111 @@ export function IntroGate() {
     >
       {/* Left Split Shutter */}
       <div
-        className={`absolute inset-y-0 left-0 w-1/2 bg-[#060608] cyber-grid-bg border-r border-[#fcee0a]/50 transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+        className={`absolute inset-y-0 left-0 w-1/2 bg-[#060608] cyber-grid-bg border-r border-white/[0.06] transition-transform duration-600 ease-[cubic-bezier(0.76,0,0.24,1)] ${
           isOpening ? '-translate-x-full' : 'translate-x-0'
         }`}
-      >
-        <div className="absolute inset-y-0 right-0 w-px bg-[#fcee0a]/60 shadow-[0_0_16px_rgba(252,238,10,0.65)]" />
-      </div>
+      />
 
       {/* Right Split Shutter */}
       <div
-        className={`absolute inset-y-0 right-0 w-1/2 bg-[#060608] cyber-grid-bg border-l border-[#fcee0a]/50 transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+        className={`absolute inset-y-0 right-0 w-1/2 bg-[#060608] cyber-grid-bg border-l border-white/[0.06] transition-transform duration-600 ease-[cubic-bezier(0.76,0,0.24,1)] ${
           isOpening ? 'translate-x-full' : 'translate-x-0'
         }`}
-      >
-        <div className="absolute inset-y-0 left-0 w-px bg-[#fcee0a]/60 shadow-[0_0_16px_rgba(252,238,10,0.65)]" />
-      </div>
+      />
 
-      {/* Center Unlock Panel */}
+      {/* Subtle top & bottom split-seam accent ticks */}
       <div
-        className={`relative z-10 h-full w-full flex items-center justify-center px-4 transition-all duration-300 ${
-          isOpening ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
+        className={`pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-px h-14 bg-gradient-to-b from-[#fcee0a]/70 to-transparent transition-opacity duration-200 ${
+          isOpening ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
+      <div
+        className={`pointer-events-none fixed bottom-0 left-1/2 -translate-x-1/2 w-px h-14 bg-gradient-to-t from-[#fcee0a]/70 to-transparent transition-opacity duration-200 ${
+          isOpening ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
+
+      {/* Clean Open-Canvas Center Composition */}
+      <div
+        className={`relative z-10 h-full w-full flex flex-col items-center justify-center px-6 text-center transition-all duration-300 ${
+          isOpening ? 'opacity-0 scale-[1.03]' : 'opacity-100 scale-100'
         }`}
       >
-        {/* Soft ambient glow */}
+        {/* Soft ambient backlight */}
         <div
           aria-hidden="true"
-          className="absolute w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full bg-[#fcee0a]/8 blur-[110px] pointer-events-none"
+          className="absolute w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] rounded-full bg-[#fcee0a]/[0.06] blur-[120px] pointer-events-none"
         />
 
-        <div className="relative w-full max-w-md bg-[#0c0d14]/95 border border-[#222533] p-6 sm:p-8 clip-cyber-card shadow-[0_0_50px_rgba(0,0,0,0.9)]">
-          {/* Top Status Row */}
-          <div className="flex items-center justify-between text-[11px] font-mono pb-4 mb-6 border-b border-[#222533]">
-            <div className="flex items-center gap-2">
-              <span
-                className={`w-2 h-2 rounded-full transition-colors ${
-                  isUnlocked ? 'bg-emerald-400' : 'bg-[#ff003c] animate-pulse'
-                }`}
-              />
-              <span className="text-[#9ca3af]">
-                {isUnlocked ? 'ACCESS GRANTED' : 'PORTFOLIO GATE'}
-              </span>
-            </div>
-            <span className="text-[#fcee0a] font-bold">SG {'//'} 2027</span>
-          </div>
+        {/* Monogram Badge */}
+        <div
+          className={`w-11 h-11 mb-5 flex items-center justify-center font-extrabold text-base border transition-all duration-300 ${
+            isUnlocked
+              ? 'bg-emerald-400/15 border-emerald-400 text-emerald-400 shadow-[0_0_24px_rgba(52,211,153,0.35)]'
+              : 'bg-[#13141c] border-[#fcee0a]/80 text-[#fcee0a] shadow-[0_0_24px_rgba(252,238,10,0.18)]'
+          }`}
+        >
+          SG
+        </div>
 
-          {/* Monogram & Identity */}
-          <div className="text-center mb-7">
-            <div
-              className={`w-14 h-14 mx-auto mb-4 flex items-center justify-center border-2 transition-all duration-300 ${
-                isUnlocked
-                  ? 'border-emerald-400 bg-emerald-400/15 text-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.35)]'
-                  : 'border-[#fcee0a] bg-[#13141c] text-[#fcee0a] shadow-[0_0_20px_rgba(252,238,10,0.2)]'
-              }`}
-            >
-              {isUnlocked ? <Unlock size={24} /> : <Lock size={24} />}
-            </div>
+        {/* Minimal Hero Identity */}
+        <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#f5f6fa] leading-none">
+          Sinjini <span className="text-[#fcee0a]">Ghosh</span>
+          <span className="text-[#ff003c]">.</span>
+        </h1>
+        <p className="text-xs sm:text-sm text-[#8a8f9d] font-mono tracking-wider mt-2.5 mb-8">
+          Frontend Developer &amp; Graphic Designer
+        </p>
 
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#f5f6fa]">
-              Sinjini <span className="text-[#fcee0a]">Ghosh</span>
-            </h1>
-            <p className="text-xs sm:text-sm text-[#8a8f9d] font-mono mt-1.5">
-              Frontend Developer &amp; Graphic Designer
-            </p>
-          </div>
-
-          {/* Interactive Slide-or-Tap Track */}
+        {/* Tactile Slide-or-Tap Rail */}
+        <div
+          ref={trackRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          className={`relative w-full max-w-[300px] sm:max-w-[330px] h-14 rounded-full bg-[#0d0e15]/95 border transition-colors cursor-pointer touch-none overflow-hidden flex items-center shadow-[0_10px_35px_rgba(0,0,0,0.8)] ${
+            isUnlocked
+              ? 'border-emerald-400/70'
+              : 'border-[#262938] hover:border-[#fcee0a]/60'
+          }`}
+        >
+          {/* Progress Fill */}
           <div
-            ref={trackRef}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            className="relative h-14 w-full bg-[#060608] border border-[#2a2e3f] hover:border-[#fcee0a]/70 transition-colors cursor-pointer touch-none overflow-hidden flex items-center p-1"
+            className={`absolute inset-y-0 left-0 rounded-full transition-all ${
+              isDragging ? 'duration-0' : 'duration-300 ease-out'
+            } ${isUnlocked ? 'bg-emerald-400/15' : 'bg-[#fcee0a]/12'}`}
+            style={{ width: `${Math.max(progress * 100, isUnlocked ? 100 : 0)}%` }}
+          />
+
+          {/* Centered Prompt Text (fades smoothly under dragged knob) */}
+          <div
+            className="w-full text-center pl-11 pr-4 pointer-events-none transition-opacity duration-150"
+            style={{ opacity: isUnlocked ? 1 : Math.max(0.15, 1 - progress * 1.25) }}
           >
-            {/* Dynamic progress fill */}
-            <div
-              className={`absolute inset-y-0 left-0 transition-all ${
-                isDragging ? 'duration-0' : 'duration-300 ease-out'
-              } ${isUnlocked ? 'bg-emerald-400/20' : 'bg-[#fcee0a]/15'}`}
-              style={{ width: `${Math.max(progress * 100, isUnlocked ? 100 : 0)}%` }}
-            />
-
-            {/* Track Prompt Label */}
-            <div className="w-full text-center pl-14 pr-3 pointer-events-none">
-              <span
-                className={`text-xs sm:text-[13px] font-mono font-bold tracking-widest uppercase transition-colors ${
-                  isUnlocked ? 'text-emerald-400' : 'text-[#c4c8d4]'
-                }`}
-              >
-                {isUnlocked ? 'UNLOCKING...' : 'SLIDE OR TAP TO UNLOCK'}
-              </span>
-            </div>
-
-            {/* Draggable / Tappable Knob */}
-            <div
-              className={`absolute top-1 bottom-1 z-10 w-[52px] flex items-center justify-center font-black transition-all ${
-                isDragging ? 'duration-0' : 'duration-300 ease-out'
-              } ${
-                isUnlocked
-                  ? 'bg-emerald-400 text-black'
-                  : 'bg-[#fcee0a] text-black shadow-[0_0_14px_rgba(252,238,10,0.45)]'
+            <span
+              className={`text-[11px] sm:text-xs font-mono font-bold tracking-[0.18em] uppercase transition-colors ${
+                isUnlocked ? 'text-emerald-400' : 'text-[#c4c8d4]'
               }`}
-              style={{
-                left: `calc(4px + ${progress} * (100% - 60px))`,
-              }}
             >
-              {isUnlocked ? <Unlock size={18} /> : <ChevronRight size={20} strokeWidth={3} />}
-            </div>
+              {isUnlocked ? 'UNLOCKED' : 'SLIDE OR TAP'}
+            </span>
           </div>
 
-          {/* Minimal Keyboard & Skip Hint */}
-          <div className="mt-4 flex items-center justify-between text-[11px] font-mono text-[#8a8f9d]">
-            <span className="hidden sm:inline">Press Enter / Space</span>
-            <span className="sm:hidden">Swipe or Tap</span>
-            <button
-              type="button"
-              onMouseEnter={() => cyberAudio.playHover()}
-              onClick={() => triggerUnlock(true)}
-              className="text-[#8a8f9d] hover:text-[#fcee0a] underline underline-offset-4 transition-colors cursor-pointer"
-            >
-              Skip →
-            </button>
+          {/* Smooth Circular Lock Knob */}
+          <div
+            className={`absolute top-1.5 z-10 w-11 h-11 rounded-full flex items-center justify-center transition-all ${
+              isDragging ? 'duration-0' : 'duration-300 ease-out'
+            } ${
+              isUnlocked
+                ? 'bg-emerald-400 text-black shadow-[0_0_18px_rgba(52,211,153,0.6)]'
+                : 'bg-[#fcee0a] text-black shadow-[0_0_16px_rgba(252,238,10,0.45)]'
+            }`}
+            style={{
+              left: `calc(6px + ${progress} * (100% - 56px))`,
+            }}
+          >
+            {isUnlocked ? <Unlock size={18} strokeWidth={2.5} /> : <Lock size={17} strokeWidth={2.5} />}
           </div>
         </div>
       </div>
