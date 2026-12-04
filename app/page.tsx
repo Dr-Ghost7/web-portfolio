@@ -1,4 +1,5 @@
 import { GITHUB_USERNAME } from '@/lib/github';
+import { IntroGate } from '@/components/IntroGate';
 import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { CyberParticles } from '@/components/CyberParticles';
@@ -12,6 +13,9 @@ import { Footer } from '@/components/Footer';
 export default function HomePage() {
   return (
     <main className="min-h-screen flex flex-col bg-[#060608] selection:bg-[#fcee0a] selection:text-black relative">
+      {/* Interactive Slide/Tap Intro Unlock Gate */}
+      <IntroGate />
+
       {/* Full-viewport ambient cyber particles (lightweight, runs across the entire page) */}
       <CyberParticles />
 
